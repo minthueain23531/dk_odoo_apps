@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,operation,domain
+access_dam_button_manager,Approval button catalog,model_dam_button,group_dam_manager,r,
+access_dam_rule_manager,Approval matrix configuration,model_dam_rule,group_dam_manager,cru,
+access_dam_line_manager,Approval matrix levels,model_dam_rule_line,group_dam_manager,crud,
+access_dam_request_manager,Approval transactions read only,model_dam_request,group_dam_manager,r,
+access_dam_step_manager,Approval steps read only,model_dam_step,group_dam_manager,r,
+access_dam_event_manager,Approval history read only,model_dam_event,group_dam_manager,r,
+access_dam_approval_wizard_user,Sign own approval wizard,model_dam_approval_wizard,base.group_user,rud,
+access_dam_reset_wizard_manager,Reset own approval wizard,model_dam_reset_wizard,group_dam_manager,rud,
