@@ -1,0 +1,90 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced text-center">
+        <img src="cover.png" alt="Reliable guided web tour compatibility" class="img-fluid w-100"/>
+        <h1 class="mt-4">Web Tour Compatibility</h1>
+        <p class="lead">Two focused Odoo 20 frontend fixes for more reliable guided tours.</p>
+    </div>
+</section>
+
+<section class="oe_container oe_spaced">
+    <div class="oe_row">
+        <div class="col-md-6 mb-3">
+            <div class="border rounded p-4 h-100">
+                <h2>HTTP-safe Tour Helper</h2>
+                <p>
+                    Keeps Odoo web-tour helpers from failing when a browser does not expose
+                    the Clipboard API, which commonly happens on plain-HTTP development and
+                    trusted LAN instances.
+                </p>
+                <p class="text-muted mb-0">
+                    The fallback intentionally resolves without copying text. It does not
+                    grant clipboard access and does not make HTTP secure.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-6 mb-3">
+            <div class="border rounded p-4 h-100">
+                <h2>Safe Tour Completion</h2>
+                <p>
+                    Normalizes an action index that has moved past the end of the action list,
+                    then lets Odoo use its normal tour-completion path instead of reading a
+                    missing action.
+                </p>
+                <p class="text-muted mb-0">No Odoo core file is modified.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_spaced">
+    <div class="oe_row">
+        <div class="col-12">
+            <h2 class="text-center">No Nginx Configuration Required</h2>
+            <p class="text-center">
+                This addon only changes Odoo frontend asset bundles. It adds no route, port,
+                service, websocket endpoint, or module-specific proxy requirement.
+            </p>
+            <div class="alert alert-info mt-4">
+                For production, continue to serve Odoo over HTTPS using the standard Odoo
+                reverse-proxy configuration. Nginx is optional and is not a dependency of
+                this module.
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_spaced">
+    <div class="oe_row">
+        <div class="col-md-6 mb-3">
+            <h2>Requirements</h2>
+            <ul>
+                <li>Odoo 20.0 Community or Enterprise</li>
+                <li>The standard Odoo <code>web_tour</code> module</li>
+                <li>Odoo.sh or an on-premise deployment that accepts third-party addons</li>
+            </ul>
+        </div>
+        <div class="col-md-6 mb-3">
+            <h2>Privacy and Dependencies</h2>
+            <ul>
+                <li>No user or business data is stored</li>
+                <li>No external request or analytics is added</li>
+                <li>No external Python package or service is required</li>
+                <li>No configuration screen is added</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_spaced">
+    <div class="oe_row">
+        <div class="col-12 border-top pt-4">
+            <h2 class="text-center">Installation</h2>
+            <ol class="mt-4">
+                <li>Copy the addon to an Odoo addons directory.</li>
+                <li>Restart Odoo and update the Apps list.</li>
+                <li>Install <strong>Web Tour Compatibility</strong>.</li>
+                <li>After an upgrade, refresh the generated assets and browser cache if needed.</li>
+            </ol>
+        </div>
+    </div>
+</section>
