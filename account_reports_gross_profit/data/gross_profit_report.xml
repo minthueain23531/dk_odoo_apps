@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="sale_and_cogs_report" model="account.report">
+            <field name="name">Gross Profit Report</field>
+            <field name="filter_unfold_all" eval="False"/>
+            <field name="filter_date_range" eval="True"/>
+            <field name="filter_journals" eval="False"/>
+            <field name="filter_period_comparison" eval="False"/>
+            <field name="filter_multi_company">selector</field>
+            <field name="custom_handler_model_id" ref="model_account_gross_profit_standalone_handler"/>
+            <field name="column_ids">
+                <record id="gp_column_billing_date" model="account.report.column">
+                    <field name="name">Billing Date</field>
+                    <field name="expression_label">billing_date</field>
+                    <field name="figure_type">date</field>
+                </record>
+
+                <record id="gp_column_invoice_no" model="account.report.column">
+                    <field name="name">Custom Invoice No.</field>
+                    <field name="expression_label">invoice_no</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="gp_column_billing_no" model="account.report.column">
+                    <field name="name">Billing No.</field>
+                    <field name="expression_label">billing_no</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="gp_column_create_date" model="account.report.column">
+                    <field name="name">Creation Date</field>
+                    <field name="expression_label">create_date</field>
+                    <field name="figure_type">date</field>
+                </record>
+                <record id="gp_column_division" model="account.report.column">
+                    <field name="name">Division</field>
+                    <field name="expression_label">division</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="gp_column_cus_grp_name" model="account.report.column">
+                    <field name="name">Cus. Grp. Name</field>
+                    <field name="expression_label">cus_grp_name</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="gp_column_plant" model="account.report.column">
+                    <field name="name">Plant</field>
+                    <field name="expression_label">plant</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="gp_column_sale_order" model="account.report.column">
+                    <field name="name">Sales Order</field>
+                    <field name="expression_label">sale_order</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="gp_column_delivery_no" model="account.report.column">
+                    <field name="name">Delivery No.</field>
+                    <field name="expression_label">delivery_no</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="gp_column_customer_code" model="account.report.column">
+                    <field name="name">Ship-to-Party</field>
+                    <field name="expression_label">customer_code</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="gp_column_customer_name" model="account.report.column">
+                    <field name="name">Ship-to-Party Name</field>
+                    <field name="expression_label">customer_name</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="gp_column_division_description" model="account.report.column">
+                    <field name="name">Division Description</field>
+                    <field name="expression_label">division_description</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="gp_column_sales_person" model="account.report.column">
+                    <field name="name">Sales Person</field>
+                    <field name="expression_label">sales_person</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="gp_column_grade" model="account.report.column">
+                    <field name="name">Grade</field>
+                    <field name="expression_label">grade</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="gp_column_material_group" model="account.report.column">
+                    <field name="name">Material Group</field>
+                    <field name="expression_label">material_group</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="gp_column_group_name" model="account.report.column">
+                    <field name="name">Group Name</field>
+                    <field name="expression_label">group_name</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="gp_column_material" model="account.report.column">
+                    <field name="name">Material</field>
+                    <field name="expression_label">material</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="gp_column_material_description" model="account.report.column">
+                    <field name="name">Material Description</field>
+                    <field name="expression_label">material_description</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="gp_column_diameter" model="account.report.column">
+                    <field name="name">Diameter</field>
+                    <field name="expression_label">diameter</field>
+                    <field name="figure_type">float</field>
+                </record>
+                <record id="gp_column_density" model="account.report.column">
+                    <field name="name">Density</field>
+                    <field name="expression_label">density</field>
+                    <field name="figure_type">float</field>
+                </record>
+                <record id="gp_column_thickness" model="account.report.column">
+                    <field name="name">Thickness</field>
+                    <field name="expression_label">thickness</field>
+                    <field name="figure_type">float</field>
+                </record>
+                <record id="gp_column_width" model="account.report.column">
+                    <field name="name">Width</field>
+                    <field name="expression_label">width</field>
+                    <field name="figure_type">float</field>
+                </record>
+                <record id="gp_column_length" model="account.report.column">
+                    <field name="name">Length</field>
+                    <field name="expression_label">length</field>
+                    <field name="figure_type">float</field>
+                </record>
+                <record id="gp_column_pcs" model="account.report.column">
+                    <field name="name">PCs</field>
+                    <field name="expression_label">pcs</field>
+                    <field name="figure_type">float</field>
+                </record>
+                <record id="gp_column_base_qty" model="account.report.column">
+                    <field name="name">Base Qty</field>
+                    <field name="expression_label">base_qty</field>
+                    <field name="figure_type">float</field>
+                </record>
+                <record id="gp_column_sales_unit" model="account.report.column">
+                    <field name="name">Sales unit</field>
+                    <field name="expression_label">sales_unit</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="gp_column_billed_quantity" model="account.report.column">
+                    <field name="name">Billed Quantity</field>
+                    <field name="expression_label">billed_quantity</field>
+                    <field name="figure_type">float</field>
+                </record>
+                <record id="gp_column_base_uom" model="account.report.column">
+                    <field name="name">Base Unit of Measure</field>
+                    <field name="expression_label">base_uom</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="gp_column_net_value_mmk" model="account.report.column">
+                    <field name="name">Net Value MMK</field>
+                    <field name="expression_label">net_value_mmk</field>
+                    <field name="figure_type">monetary</field>
+                </record>
+                <record id="gp_column_sale_cost" model="account.report.column">
+                    <field name="name">Cost of goods sold</field>
+                    <field name="expression_label">sale_cost</field>
+                    <field name="figure_type">monetary</field>
+                </record>
+                <record id="gp_column_labour" model="account.report.column">
+                    <field name="name">Labour</field>
+                    <field name="expression_label">labour</field>
+                    <field name="figure_type">monetary</field>
+                </record>
+                <record id="gp_column_tc" model="account.report.column">
+                    <field name="name">TC</field>
+                    <field name="expression_label">tc</field>
+                    <field name="figure_type">monetary</field>
+                </record>
+                <record id="gp_column_gross_margin" model="account.report.column">
+                    <field name="name">Gross Margin</field>
+                    <field name="expression_label">gross_margin</field>
+                    <field name="figure_type">monetary</field>
+                </record>
+                <record id="gp_column_discount_value_mmk" model="account.report.column">
+                    <field name="name">Discount Value MMK</field>
+                    <field name="expression_label">discount_value_mmk</field>
+                    <field name="figure_type">monetary</field>
+                </record>
+                <record id="gp_column_vat_mmk" model="account.report.column">
+                    <field name="name">VAT MMK</field>
+                    <field name="expression_label">vat_mmk</field>
+                    <field name="figure_type">monetary</field>
+                </record>
+                <record id="gp_column_total_value_mmk" model="account.report.column">
+                    <field name="name">Total Value MMK</field>
+                    <field name="expression_label">total_value_mmk</field>
+                    <field name="figure_type">monetary</field>
+                </record>
+                <record id="gp_column_local_currency" model="account.report.column">
+                    <field name="name">Local Currency</field>
+                    <field name="expression_label">local_currency</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="gp_column_exchange_rate" model="account.report.column">
+                    <field name="name">Exch. Rate</field>
+                    <field name="expression_label">exchange_rate</field>
+                    <field name="figure_type">monetary</field>
+                </record>
+                <record id="gp_column_unit_price" model="account.report.column">
+                    <field name="name">Sales Unit Price</field>
+                    <field name="expression_label">unit_price</field>
+                    <field name="figure_type">monetary</field>
+                </record>
+                <record id="gp_column_net_value" model="account.report.column">
+                    <field name="name">Net Value</field>
+                    <field name="expression_label">net_value</field>
+                    <field name="figure_type">monetary</field>
+                </record>
+                <record id="gp_column_discount_value" model="account.report.column">
+                    <field name="name">Discount value </field>
+                    <field name="expression_label">discount_value</field>
+                    <field name="figure_type">monetary</field>
+                </record>
+                <record id="gp_column_vat" model="account.report.column">
+                    <field name="name">VAT</field>
+                    <field name="expression_label">vat</field>
+                    <field name="figure_type">monetary</field>
+                </record>
+                <record id="gp_column_total_value" model="account.report.column">
+                    <field name="name">Tot. Value</field>
+                    <field name="expression_label">total_value</field>
+                    <field name="figure_type">monetary</field>
+                </record>
+                <record id="gp_column_document_currency" model="account.report.column">
+                    <field name="name">Document Currency</field>
+                    <field name="expression_label">document_currency</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="gp_column_customer_ref" model="account.report.column">
+                    <field name="name">Cust.Reference</field>
+                    <field name="expression_label">customer_ref</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="gp_column_revenue_gl" model="account.report.column">
+                    <field name="name">Revenue GL</field>
+                    <field name="expression_label">revenue_gl</field>
+                    <field name="figure_type">string</field>
+                </record>
+                <record id="gp_column_cogs_gl" model="account.report.column">
+                    <field name="name">COGS GL</field>
+                    <field name="expression_label">cogs_gl</field>
+                    <field name="figure_type">string</field>
+                </record>
+
+            </field>
+        </record>
+    </data>
+
+    <!-- Update the existing column because the original report data is noupdate. -->
+    <data noupdate="0">
+        <record id="gp_column_division" model="account.report.column">
+            <field name="figure_type">string</field>
+        </record>
+    </data>
+</odoo>

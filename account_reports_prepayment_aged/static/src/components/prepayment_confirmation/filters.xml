@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="account_reports_prepayment_aged.PrepaymentConfirmationFilters"
+       t-inherit="account_reports.AccountReportFiltersCustomizable">
+        <xpath expr="//div[@id='filter_extra_options']" position="before">
+            <div id="filter_aging_interval">
+                <t t-call="account_reports.AccountReportAgingInterval"/>
+            </div>
+        </xpath>
+    </t>
+</templates>

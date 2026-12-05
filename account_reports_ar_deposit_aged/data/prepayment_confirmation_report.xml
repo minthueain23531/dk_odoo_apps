@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ar_deposit_aged_report" model="account.report">
+        <field name="name">AR + Deposit Aged</field>
+        <field name="filter_date_range" eval="False"/>
+        <field name="filter_partner" eval="True"/>
+        <field name="filter_account_type">disabled</field>
+        <field name="filter_unfold_all" eval="False"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_hierarchy">never</field>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="filter_multi_company">selector</field>
+        <field name="default_opening_date_filter">today</field>
+        <field name="custom_handler_model_id" ref="model_account_ar_deposit_aged_report_handler"/>
+        <field name="column_ids">
+            <record id="column_partner_code" model="account.report.column">
+                <field name="name">Code</field><field name="expression_label">partner_code</field><field name="figure_type">string</field>
+            </record>
+            <record id="column_partner_name" model="account.report.column">
+                <field name="name">Name</field><field name="expression_label">partner_name</field><field name="figure_type">string</field>
+            </record>
+            <record id="column_total_usd" model="account.report.column">
+                <field name="name">Total (USD)</field><field name="expression_label">total_usd</field>
+            </record>
+            <record id="column_total_usd_to_mmk" model="account.report.column">
+                <field name="name">Total (USD to MMK)</field><field name="expression_label">total_usd_to_mmk</field>
+            </record>
+            <record id="column_total_mmk" model="account.report.column">
+                <field name="name">Total (MMK)</field><field name="expression_label">total_mmk</field>
+            </record>
+            <record id="column_total_before_date" model="account.report.column">
+                <field name="name">Total (USD to MMK + MMK)</field><field name="expression_label">total_before_date</field>
+            </record>
+            <record id="column_at_date" model="account.report.column">
+                <field name="name">At Date</field><field name="expression_label">at_date</field>
+            </record>
+            <record id="column_period_1_30" model="account.report.column">
+                <field name="name">1-30</field><field name="expression_label">period_1_30</field>
+            </record>
+            <record id="column_period_31_60" model="account.report.column">
+                <field name="name">31-60</field><field name="expression_label">period_31_60</field>
+            </record>
+            <record id="column_period_61_90" model="account.report.column">
+                <field name="name">61-90</field><field name="expression_label">period_61_90</field>
+            </record>
+            <record id="column_period_91_120" model="account.report.column">
+                <field name="name">91-120</field><field name="expression_label">period_91_120</field>
+            </record>
+            <record id="column_older" model="account.report.column">
+                <field name="name">Older</field><field name="expression_label">older</field>
+            </record>
+        </field>
+        <field name="line_ids">
+            <record id="line_prepayment_confirmation" model="account.report.line">
+                <field name="name">AR + Deposit Aged</field>
+                <field name="groupby">partner_id, id</field>
+                <field name="user_groupby">partner_id, id</field>
+                <field name="expression_ids">
+                    <record id="expression_partner_code" model="account.report.expression"><field name="label">partner_code</field><field name="engine">custom</field><field name="formula">_report_custom_engine_prepayment_confirmation</field><field name="subformula">partner_code</field><field name="auditable" eval="False"/></record>
+                    <record id="expression_partner_name" model="account.report.expression"><field name="label">partner_name</field><field name="engine">custom</field><field name="formula">_report_custom_engine_prepayment_confirmation</field><field name="subformula">partner_name</field><field name="auditable" eval="False"/></record>
+                    <record id="expression_total_usd" model="account.report.expression"><field name="label">total_usd</field><field name="engine">custom</field><field name="formula">_report_custom_engine_prepayment_confirmation</field><field name="subformula">total_usd</field></record>
+                    <record id="expression_total_usd_to_mmk" model="account.report.expression"><field name="label">total_usd_to_mmk</field><field name="engine">custom</field><field name="formula">_report_custom_engine_prepayment_confirmation</field><field name="subformula">total_usd_to_mmk</field></record>
+                    <record id="expression_total_mmk" model="account.report.expression"><field name="label">total_mmk</field><field name="engine">custom</field><field name="formula">_report_custom_engine_prepayment_confirmation</field><field name="subformula">total_mmk</field></record>
+                    <record id="expression_total_before_date" model="account.report.expression"><field name="label">total_before_date</field><field name="engine">custom</field><field name="formula">_report_custom_engine_prepayment_confirmation</field><field name="subformula">total_before_date</field></record>
+                    <record id="expression_at_date" model="account.report.expression"><field name="label">at_date</field><field name="engine">custom</field><field name="formula">_report_custom_engine_prepayment_confirmation</field><field name="subformula">at_date</field></record>
+                    <record id="expression_period_1_30" model="account.report.expression"><field name="label">period_1_30</field><field name="engine">custom</field><field name="formula">_report_custom_engine_prepayment_confirmation</field><field name="subformula">period_1_30</field></record>
+                    <record id="expression_period_31_60" model="account.report.expression"><field name="label">period_31_60</field><field name="engine">custom</field><field name="formula">_report_custom_engine_prepayment_confirmation</field><field name="subformula">period_31_60</field></record>
+                    <record id="expression_period_61_90" model="account.report.expression"><field name="label">period_61_90</field><field name="engine">custom</field><field name="formula">_report_custom_engine_prepayment_confirmation</field><field name="subformula">period_61_90</field></record>
+                    <record id="expression_period_91_120" model="account.report.expression"><field name="label">period_91_120</field><field name="engine">custom</field><field name="formula">_report_custom_engine_prepayment_confirmation</field><field name="subformula">period_91_120</field></record>
+                    <record id="expression_older" model="account.report.expression"><field name="label">older</field><field name="engine">custom</field><field name="formula">_report_custom_engine_prepayment_confirmation</field><field name="subformula">older</field></record>
+                </field>
+            </record>
+        </field>
+    </record>
+</odoo>

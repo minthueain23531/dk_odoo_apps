@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="account_reports_gross_profit.GrossProfitFilters" t-inherit="account_reports.AccountReportFiltersCustomizable">
+        <xpath expr="//div[@id='filter_date']" position="after">
+            <div class="o_gross_profit_filters">
+                <Dropdown menuClass="'account_report_filter o_gross_profit_filter_menu'">
+                    <button class="btn btn-secondary"><i class="fa fa-filter me-1"/>Gross Profit Filters <span t-if="selectedGrossProfitFilterCount" t-out="'(' + selectedGrossProfitFilterCount + ')'"/></button>
+                    <t t-set-slot="content">
+                        <div class="o_gross_profit_filter_content">
+                            <t t-foreach="grossProfitFilters" t-as="filter" t-key="filter.key">
+                                <div class="o_gross_profit_filter_row">
+                                    <label t-out="filter.label"/>
+                                    <CategorySelector t-if="filter.key === 'gp_subcategory_ids'" t-props="getMultiRecordSelectorProps(filter.model, filter.key)" domain="filter.domain" context="{ hierarchical_naming: false }"/>
+                                    <MultiRecordSelector t-else="" t-props="getMultiRecordSelectorProps(filter.model, filter.key)" domain="filter.domain"/>
+                                </div>
+                            </t>
+                            <div class="o_gross_profit_filter_row">
+                                <label>Voucher Type</label>
+                                <div>
+                                    <label><input type="checkbox" t-att-checked="controller.options.gp_voucher_types.includes('tax')" t-on-change="() => this.toggleVoucher('tax')"/> Type A</label>
+                                    <label class="ms-3"><input type="checkbox" t-att-checked="controller.options.gp_voucher_types.includes('non')" t-on-change="() => this.toggleVoucher('non')"/> Type B</label>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </Dropdown>
+            </div>
+        </xpath>
+    </t>
+</templates>

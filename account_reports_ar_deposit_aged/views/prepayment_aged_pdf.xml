@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="pdf_export_main"
+              inherit_id="account_reports.pdf_export_main"
+              primary="True">
+        <xpath expr="//header/div[contains(@class, 'o_title')]" position="replace">
+            <div class="o_title" style="font-family: Arial; text-align: center;">
+                <t t-set="company_names" t-value="[company['name'] for company in options['companies']]"/>
+                <div style="font-size: 14px; font-weight: 700;" t-out="', '.join(company_names)"/>
+                <div style="font-size: 12px; font-weight: 700;" t-out="report._get_ar_deposit_aged_export_title(options)"/>
+            </div>
+        </xpath>
+    </template>
+</odoo>

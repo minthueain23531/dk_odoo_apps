@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_prepayment_confirmation_report" model="ir.actions.client">
+        <field name="name">Prepayment Aged</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('account_reports_prepayment_aged.prepayment_confirmation_report')}"/>
+    </record>
+
+    <menuitem id="menu_prepayment_confirmation_report"
+              name="Prepayment Aged"
+              parent="account.account_reports_partners_reports_menu"
+              action="action_prepayment_confirmation_report"
+              sequence="30"
+              groups="account.group_account_readonly"/>
+</odoo>

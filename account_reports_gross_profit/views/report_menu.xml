@@ -1,0 +1,12 @@
+<odoo>
+    <record id="action_account_report_gross_profit" model="ir.actions.client">
+        <field name="name">Gross Profit Report</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('account_reports_gross_profit.sale_and_cogs_report')}"/>
+    </record>
+    <menuitem id="menu_account_report_gross_profit"
+              parent="account.account_reports_legal_statements_menu"
+              name="Gross Profit (new)"
+              action="action_account_report_gross_profit"
+              groups="account.group_account_readonly"/>
+</odoo>

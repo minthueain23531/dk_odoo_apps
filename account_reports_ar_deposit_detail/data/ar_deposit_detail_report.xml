@@ -1,0 +1,38 @@
+<odoo>
+    <record id="ar_deposit_detail_report" model="account.report">
+        <field name="name">AR + Deposit Detail</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_partner" eval="True"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_multi_company">selector</field>
+        <field name="custom_handler_model_id" ref="model_account_ar_deposit_detail_report_handler"/>
+        <field name="column_ids">
+            <record id="column_code" model="account.report.column"><field name="name">Account</field><field name="expression_label">partner_code</field><field name="figure_type">string</field></record>
+            <record id="column_name" model="account.report.column"><field name="name">Name</field><field name="expression_label">partner_name</field><field name="figure_type">string</field></record>
+            <record id="column_opening" model="account.report.column"><field name="name">Opening</field><field name="expression_label">opening</field></record>
+            <record id="column_sale" model="account.report.column"><field name="name">Sale</field><field name="expression_label">sale</field></record>
+            <record id="column_receive" model="account.report.column"><field name="name">Receive</field><field name="expression_label">receive</field></record>
+            <record id="column_discount" model="account.report.column"><field name="name">Sale Discount &amp; Allowance</field><field name="expression_label">discount</field></record>
+            <record id="column_exchange" model="account.report.column"><field name="name">Realized Gain/Loss</field><field name="expression_label">exchange</field></record>
+            <record id="column_total" model="account.report.column"><field name="name">Grand Total</field><field name="expression_label">total</field></record>
+        </field>
+        <field name="line_ids">
+            <record id="line_ar_deposit_detail" model="account.report.line">
+                <field name="name">AR + Deposit Detail</field>
+                <field name="groupby">partner_id, id</field>
+                <field name="user_groupby">partner_id, id</field>
+                <field name="expression_ids">
+                    <record id="expression_code" model="account.report.expression"><field name="label">partner_code</field><field name="engine">custom</field><field name="formula">_report_custom_engine_ar_deposit_detail</field><field name="subformula">partner_code</field><field name="auditable" eval="False"/></record>
+                    <record id="expression_name" model="account.report.expression"><field name="label">partner_name</field><field name="engine">custom</field><field name="formula">_report_custom_engine_ar_deposit_detail</field><field name="subformula">partner_name</field><field name="auditable" eval="False"/></record>
+                    <record id="expression_opening" model="account.report.expression"><field name="label">opening</field><field name="engine">custom</field><field name="formula">_report_custom_engine_ar_deposit_detail</field><field name="subformula">opening</field></record>
+                    <record id="expression_sale" model="account.report.expression"><field name="label">sale</field><field name="engine">custom</field><field name="formula">_report_custom_engine_ar_deposit_detail</field><field name="subformula">sale</field></record>
+                    <record id="expression_receive" model="account.report.expression"><field name="label">receive</field><field name="engine">custom</field><field name="formula">_report_custom_engine_ar_deposit_detail</field><field name="subformula">receive</field></record>
+                    <record id="expression_discount" model="account.report.expression"><field name="label">discount</field><field name="engine">custom</field><field name="formula">_report_custom_engine_ar_deposit_detail</field><field name="subformula">discount</field></record>
+                    <record id="expression_exchange" model="account.report.expression"><field name="label">exchange</field><field name="engine">custom</field><field name="formula">_report_custom_engine_ar_deposit_detail</field><field name="subformula">exchange</field></record>
+                    <record id="expression_total" model="account.report.expression"><field name="label">total</field><field name="engine">custom</field><field name="formula">_report_custom_engine_ar_deposit_detail</field><field name="subformula">total</field></record>
+                </field>
+            </record>
+        </field>
+    </record>
+</odoo>

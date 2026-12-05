@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_ar_deposit_aged_report" model="ir.actions.client">
+        <field name="name">AR + Deposit Aged</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('account_reports_ar_deposit_aged.ar_deposit_aged_report')}"/>
+    </record>
+
+    <menuitem id="menu_ar_deposit_aged_report"
+              name="AR + Deposit Aged"
+              parent="account.account_reports_partners_reports_menu"
+              action="action_ar_deposit_aged_report"
+              sequence="30"
+              groups="account.group_account_readonly"/>
+</odoo>
